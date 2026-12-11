@@ -12,8 +12,8 @@ const SUCCESS_CHANCE = 0.7;
 
 export default {
     data: new SlashCommandBuilder()
-        .setName('beg')
-        .setDescription('Beg for a small amount of money'),
+        .setName('Błagaj')
+        .setDescription('Wybłagaj kierownika o 5 złotych'),
 
     execute: withErrorHandling(async (interaction, config, client) => {
         const deferred = await InteractionHelper.safeDefer(interaction);
@@ -26,9 +26,9 @@ export default {
             
             if (!userData) {
                 throw createError(
-                    "Failed to load economy data",
+                    "Nie udało się załadować daty.",
                     ErrorTypes.DATABASE,
-                    "Failed to load your economy data. Please try again later.",
+                    "Nie udało się załadować daty. Spróbuj ponownie później.",
                     { userId, guildId }
                 );
             }
@@ -44,9 +44,9 @@ export default {
                     minutes > 0 ? `${minutes} minute(s)` : `${seconds} second(s)`;
 
                 throw createError(
-                    "Beg cooldown active",
+                    "Cooldown na błaganie Aktywny",
                     ErrorTypes.RATE_LIMIT,
-                    `You are tired from begging! Try again in **${timeMessage}**.`,
+                    `Księciuniu dał ci 5 złotych niedawno odczekaj jeszcze **${timeMessage}**.`,
                     { remainingTime, minutes, seconds, cooldownType: 'beg' }
                 );
             }
@@ -63,24 +63,30 @@ export default {
                 newCash += amountWon;
 
                 const successMessages = [
-                    `A kind stranger drops **$${amountWon.toLocaleString()}** into your cup.`,
-                    `You spotted an unattended wallet! You grab **$${amountWon.toLocaleString()}** and run.`,
-                    `Someone took pity on you and gave you **$${amountWon.toLocaleString()}**!`,
-                    `You found **$${amountWon.toLocaleString()}** under a park bench.`,
+                    `Kierownik dał ci **$${amountWon.toLocaleString()}** złotych do kubeczka.`,
+                    `Tomasz Hajto potrącił babe na pasach i wypadła jej torebka! Podjebałeś **$${amountWon.toLocaleString()}** złotych i spierdoliłeś.`,
+                    `Ojebałeś pałonga komuś za **$${amountWon.toLocaleString()}** złotych!`,
+                    `Znalazłeś **$${amountWon.toLocaleString()}** złotych na ulicy!`,
+                    `Dałeś dupy za **$${amountWon.toLocaleString()}** robux!`,
+                    `Jakiś bogol rzucił ci **$${amountWon.toLocaleString()}** złotych!`,
+                    `Ukradłeś żydowi **$${amountWon.toLocaleString()}** złotych!`,
                 ];
 
                 replyEmbed = successEmbed(
-                    'Begging Successful',
+                    'Księciunu ci dał',
                     successMessages[
                         Math.floor(Math.random() * successMessages.length)
                     ]
                 );
             } else {
                 const failMessages = [
-                    "The police chased you off. You got nothing.",
-                    "Someone yelled, 'Get a job!' and walked past.",
-                    "A squirrel stole the single coin you had.",
-                    "You tried to beg, but you were too embarrassed and gave up.",
+                    "Kierownik powiedział ze na piwo ci nie da..",
+                    "Ktoś krzyknął 'Znajdź prace!' i uciekłeś.",
+                    "Wrózbita Maciej ci podjebał.",
+                    "Chciałeś poprosić księciunia, Ale juz go prosiłeś więc wiedział że na piwo.",
+                    "Dziwka ze snapchata ojebała cie na nudesy..",
+                    "Benjamin netanyahu gadał do ciebie przez lampe i zajebał 5 złotych z ławki.",
+                    "Mammon przyjechał na wózku i ci podjebał.",
                 ];
 
                 replyEmbed = warningEmbed(
@@ -95,5 +101,5 @@ userData.lastBeg = Date.now();
             await setEconomyData(client, guildId, userId, userData);
 
             await InteractionHelper.safeEditReply(interaction, { embeds: [replyEmbed] });
-    }, { command: 'beg' })
+    }, { command: 'Błagaj' })
 };
