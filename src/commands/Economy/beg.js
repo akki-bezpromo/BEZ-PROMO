@@ -90,7 +90,7 @@ export default {
                 ];
 
                 replyEmbed = warningEmbed(
-                    'Insufficient Funds',
+                    'Nie wystarczające środki',
                     failMessages[Math.floor(Math.random() * failMessages.length)]
                 );
             }
