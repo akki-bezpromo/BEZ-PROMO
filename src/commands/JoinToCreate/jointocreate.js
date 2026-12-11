@@ -36,7 +36,7 @@ export default {
                         .setDescription("Select a template for naming temporary voice channels.")
                         .addChoices(
                             { name: "{username}'s Room (Default)", value: "{username}'s Room" },
-                            { name: "{username}'s Channel", value: "{username}'s Channel" },
+                            { name: "{username}'s Channel", value: "Sauna {displayName}" },
                             { name: "{username}'s Lounge", value: "{username}'s Lounge" },
                             { name: "{username}'s Space", value: "{username}'s Space" },
                             { name: "{displayName}'s Room", value: "{displayName}'s Room" },
