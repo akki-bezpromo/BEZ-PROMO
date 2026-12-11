@@ -12,7 +12,7 @@ const SUCCESS_CHANCE = 0.7;
 
 export default {
     data: new SlashCommandBuilder()
-        .setName('Błagaj')
+        .setName('beg')
         .setDescription('Wybłagaj kierownika o 5 złotych'),
 
     execute: withErrorHandling(async (interaction, config, client) => {
@@ -101,5 +101,5 @@ userData.lastBeg = Date.now();
             await setEconomyData(client, guildId, userId, userData);
 
             await InteractionHelper.safeEditReply(interaction, { embeds: [replyEmbed] });
-    }, { command: 'Błagaj' })
+    }, { command: 'beg' })
 };
