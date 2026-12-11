@@ -60,17 +60,17 @@ export default {
             })
                 .addFields(
                     {
-                        name: "💵 Bezpromo Dolary",
+                        name: "💵 Pieniądze",
                         value: `$${wallet.toLocaleString()}`,
                         inline: true,
                     },
                     {
-                        name: "🏦 Bank Bez Promo",
+                        name: "🏦 Bank",
                         value: `$${bank.toLocaleString()} / $${maxBank.toLocaleString()}`,
                         inline: true,
                     },
                     {
-                        name: "💰 Tyle masz",
+                        name: "💰 Ilość całkowita",
                         value: `$${(wallet + bank).toLocaleString()}`,
                         inline: true,
                     }
