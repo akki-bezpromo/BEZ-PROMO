@@ -55,7 +55,7 @@ export default {
         const bank = typeof userData.bank === 'number' ? userData.bank : 0;
 
             const embed = createEmbed({
-                title: `${targetUser.username}'s Balance`,
+                title: `${targetUser.username} Balans`,
                 description: `Osoba: ${targetUser.username}.`,
             })
                 .addFields(
